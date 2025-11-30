@@ -200,6 +200,7 @@
   * [App Store](programming/distribyuciya/app-store.md)
   * [App Store Connect](programming/distribyuciya/app-store-connect.md)
   * [AppTester](programming/distribyuciya/apptester.md)
+  * [RuStore](programming/distribyuciya/rustore.md)
   * [Crashlytics](programming/distribyuciya/crashlytics.md)
   * [Cydia](programming/distribyuciya/cydia.md)
   * [Diawi](programming/distribyuciya/diawi.md)
