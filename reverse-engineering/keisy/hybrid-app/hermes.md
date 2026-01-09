@@ -10,8 +10,12 @@ release бинари: [https://github.com/facebook/hermes/releases](https://gith
 Отличие от React Native в том, что index.android.bundle будет сериализован (бинарщина)
 
 ```
+$ file index.android.bundle
+index.android.bundle: Hermes JavaScript bytecode, version 62
+
 $ hermes -b --dump-bytecode index.android.bundle
 Error deserializing bytecode: Wrong bytecode version. Expected 74 but got 62%
+
 $ hermes -version
 74
 
@@ -20,6 +24,39 @@ v0.8.0 - 83
 v0.5.0 - 74
 v0.3.* - 72
 v0.2.1 - 62
+```
+
+## TODO: поресерчить
+
+Предположение: можно сделать android (или ios, или web) приложение с инструментацией и в него переложить исследуемый index.android.bundle
+
+Таким образом будет сильно легче исследовать, что там происходит на стороне клиента (какие api и тп), чем ковырять декомпилированный бандл
+
+Создать гибридное приложение для исследования можно с помощью фреймфорка [Expo](https://docs.expo.dev/).
+
+```
+$ npx create-expo-app@latest
+$ cd expo-project
+
+$ npm run android
+$ npm run ios
+$ npm run web
+```
+
+Собираем проект в бандл (у меня получилось для android, для web — js бандл получился — todo глянуть)
+
+```
+$ npx expo export --platform web
+$ npx expo export --platform android
+$ npx expo export --platform ios
+```
+
+При этом собирается именно hermes-проект (hbc — собранный бандл с байткодом)
+
+Собрать проект в итоговый билд (с нативным приложением) и запустить:
+
+```
+npx expo run:android
 ```
 
 ## Tools
