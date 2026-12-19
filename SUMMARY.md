@@ -425,6 +425,7 @@
 
 * [Инструменты](administration/instrumenty/README.md)
   * [Android](administration/instrumenty/android/README.md)
+    * [scrcpy](administration/instrumenty/android/scrcpy.md)
     * [uiautomatorviewer](administration/instrumenty/android/uiautomatorviewer.md)
     * [jobb](administration/instrumenty/android/jobb.md)
     * [archquery](administration/instrumenty/android/archquery.md)
